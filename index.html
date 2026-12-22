@@ -179,4 +179,102 @@ document.getElementById('openBtn').addEventListener('click',function(){document.
   </p>
 </div>
 
+<style>
+#birthdayCountdown {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: linear-gradient(145deg, #160b20, #381329, #120d20);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px;
+  font-family: Georgia, serif;
+}
+#birthdayCountdown .count-card {
+  max-width: 380px;
+  width: 100%;
+  padding: 30px 18px;
+  border: 1px solid #d9a45b;
+  border-radius: 24px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 35px #d9a45b44;
+}
+#birthdayCountdown h1 {
+  color: #ffcf8b;
+  font-size: 27px;
+}
+#birthdayCountdown .timer {
+  color: #ffe1a8;
+  font-size: 35px;
+  font-weight: bold;
+  margin: 25px 0;
+  letter-spacing: 2px;
+}
+#birthdayCountdown p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+</style>
+
+<div id="birthdayCountdown">
+  <div class="count-card">
+    <div style="font-size:42px">🌹❤️🌙</div>
+    <h1 id="countTitle">A Special Surprise for Saniya</h1>
+    <p id="countMessage">कुछ खास आने वाला है...</p>
+    <div class="timer" id="countTimer">03:00</div>
+    <p>बस थोड़ा सा इंतज़ार... ✨</p>
+    <div style="font-size:25px">🎂 💖 ✨</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const start = new Date("2026-12-23T23:57:00+05:30").getTime();
+  const unlock = new Date("2026-12-24T00:00:00+05:30").getTime();
+
+  const overlay = document.getElementById("birthdayCountdown");
+  const title = document.getElementById("countTitle");
+  const message = document.getElementById("countMessage");
+  const timer = document.getElementById("countTimer");
+
+  function updateCountdown() {
+    const now = Date.now();
+
+    if (now >= unlock) {
+      overlay.remove();
+      clearInterval(clock);
+      return;
+    }
+
+    let target;
+
+    if (now < start) {
+      target = start;
+      title.textContent = "A Special Surprise for Saniya";
+      message.textContent = "तुम्हारा सरप्राइज़ जल्द शुरू होगा... 🌹";
+    } else {
+      target = unlock;
+      title.textContent = "The Surprise Is Almost Here!";
+      message.textContent = "बस आधी रात का इंतज़ार है, Saniya! ❤️";
+    }
+
+    const remaining = Math.max(0, target - now);
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    timer.textContent =
+      String(hours).padStart(2, "0") + ":" +
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  const clock = setInterval(updateCountdown, 1000);
+})();
+</script>
+
  </body></html>
