@@ -131,5 +131,52 @@ document.getElementById('openBtn').addEventListener('click',function(){document.
   }
 })();
 </script>
-</body>
+  
+<style>
+.shayari-card {
+  margin: 30px 0;
+  padding: 28px 16px;
+  text-align: center;
+  border: 1px solid #e7bd82;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#381d39,#211326,#49243f);
+  box-shadow: 0 0 25px #d9a45b33;
+  animation: shayariGlow 5s ease-in-out infinite;
+}
+.shayari-card h2 {
+  color: #ffe0a3;
+  font-size: 22px;
+  font-weight: normal;
+}
+.shayari-card p {
+  color: #ffe9d2;
+  line-height: 2;
+  font-size: 15px;
+}
+.shayari-card .ending {
+  color: #ffd28b;
+  font-size: 17px;
+}
+@keyframes shayariGlow {
+  0%,100% { box-shadow: 0 0 15px #d9a45b22; }
+  50% { box-shadow: 0 0 30px #d9a45b66; }
+}
+</style>
+
+<div class="shayari-card">
+  <h2>कुछ अल्फ़ाज़ सिर्फ तुम्हारे लिए... 🌹</h2>
+  <p>
+    तेरे जन्मदिन पर बस इतनी-सी दुआ है मेरी,<br>
+    तेरी हर सुबह खूबसूरत हो, हर शाम सुनहरी।<br><br>
+    तेरी हँसी से महक उठे दुनिया का हर कोना,<br>
+    तेरे हिस्से में आए खुशियाँ, ग़म न हो कोई।<br><br>
+    चाँद भी फीका लगे तेरी मुस्कान के आगे,<br>
+    हर ख्वाब तेरा हकीकत बने, सितारे भी सज जाएँ।
+  </p>
+  <p class="ending">
+    जन्मदिन मुबारक हो Saniya! ❤️<br>
+    यूँ ही मुस्कुराती रहना... 🌙
+  </p>
+</div>
+
  </body></html>
